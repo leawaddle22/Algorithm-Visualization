@@ -1,28 +1,50 @@
 import { formatArray } from '../utils/helpers.js';
 import { getElement } from '../utils/dom.js';
 
+function setStatistic(id, label, value, separator = ': ') {
+  const labelElement = document.createElement('span');
+  labelElement.className = 'stat-label';
+  labelElement.textContent = label;
+
+  const valueElement = document.createElement('strong');
+  valueElement.className = 'stat-value';
+  valueElement.textContent = value;
+
+  getElement(id).replaceChildren(labelElement, document.createTextNode(separator), valueElement);
+}
+
 export function updateComparisonStatistics(frame, algorithm) {
   getElement('length').textContent = String(frame.order.length);
   getElement('arrayText').textContent = formatArray(frame.order.map((bar) => bar.userData.value));
   getElement('operationStat').textContent = frame.operation;
-  getElement('comparisonStat').textContent = `Comparisons: ${frame.comparisons}`;
-  getElement('swapStat').textContent = `Swaps: ${frame.swaps}`;
+  setStatistic('comparisonStat', 'Comparisons', String(frame.comparisons));
+  setStatistic('swapStat', 'Swaps', String(frame.swaps));
   getElement('phaseText').textContent = frame.phase;
 
   if (algorithm === 'bubble') {
-    getElement('passStat').textContent = `Pass: ${frame.pass ?? '—'}`;
-    getElement('indicesStat').textContent = frame.comparisonIndices
-      ? `Indices: ${frame.comparisonIndices[0] + 1}, ${frame.comparisonIndices[1] + 1}`
-      : 'Indices: —';
+    setStatistic('passStat', 'Pass', String(frame.pass ?? '—'));
+    setStatistic(
+      'indicesStat',
+      'Indices',
+      frame.comparisonIndices
+        ? `${frame.comparisonIndices[0] + 1}, ${frame.comparisonIndices[1] + 1}`
+        : '—'
+    );
     return;
   }
 
-  getElement('minimumStat').textContent = frame.minimumIndex === null
-    ? 'Minimum: —'
-    : `Minimum: ${frame.order[frame.minimumIndex].userData.value} (index ${frame.minimumIndex + 1})`;
-  getElement('destinationStat').textContent = frame.currentIndex === null
-    ? 'Destination: —'
-    : `Destination: ${frame.currentIndex + 1}`;
+  setStatistic(
+    'minimumStat',
+    'Minimum',
+    frame.minimumIndex === null
+      ? '—'
+      : `${frame.order[frame.minimumIndex].userData.value} (index ${frame.minimumIndex + 1})`
+  );
+  setStatistic(
+    'destinationStat',
+    'Destination',
+    frame.currentIndex === null ? '—' : String(frame.currentIndex + 1)
+  );
 }
 
 export function updateInsertionStatistics({ values, key, index, cursor, phase }) {
@@ -30,10 +52,10 @@ export function updateInsertionStatistics({ values, key, index, cursor, phase })
   if (key) displayedValues.splice(cursor + 1, 0, key.userData.value);
   const arrayText = formatArray(displayedValues);
   getElement('arrayText').textContent = arrayText;
-  getElement('arrayStat').textContent = `a = ${arrayText}`;
+  setStatistic('arrayStat', 'a', arrayText, ' = ');
   getElement('length').textContent = String(values.length);
-  getElement('iStat').textContent = `i = ${Math.min(index, values.length)}`;
-  getElement('jStat').textContent = `j = ${key ? cursor : '—'}`;
-  getElement('keyStat').textContent = `key = ${key ? key.userData.value : '—'}`;
+  setStatistic('iStat', 'i', String(Math.min(index, values.length)), ' = ');
+  setStatistic('jStat', 'j', String(key ? cursor : '—'), ' = ');
+  setStatistic('keyStat', 'key', String(key ? key.userData.value : '—'), ' = ');
   getElement('phaseText').textContent = phase[0].toUpperCase() + phase.slice(1);
 }

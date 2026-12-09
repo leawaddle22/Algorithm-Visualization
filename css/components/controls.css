@@ -1,11 +1,22 @@
 .status, .controls { display: flex; gap: 9px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
-.status button, .controls button, .controls input { background: #503448; border: 1px solid #a87d94; color: #fff0f5; border-radius: 6px; padding: 10px 14px; font: inherit; }
-.status button { font-family: monospace; font-size: 14px; flex: 1; min-width: 100px; text-align: left; }
+.status button, .controls button, .controls input { background: #fff9fc; border: 1px solid #ebcad9; color: #6d5366; border-radius: 6px; padding: 10px 14px; font: inherit; }
+.status button { font-family: monospace; font-size: 14px; flex: 1; min-width: 100px; text-align: left; box-shadow: 0 2px 7px #6d53660b; }
 .status button:last-child { flex: 3; min-width: 260px; }
-.controls button { cursor: pointer; }
-.controls button:hover { border-color: #f1bfd2; color: #fff; }
-.controls label { margin-left: auto; color: #f5dce7; white-space: nowrap; }
-.controls input[type="range"] { accent-color: #d99ab8; vertical-align: middle; }
+.status .stat-label { color: #8d7485; font-weight: 500; }
+.status .stat-value { color: #6d5366; font-weight: 700; }
+.controls button { cursor: pointer; box-shadow: 0 2px 7px #6d53660b; transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease; }
+.controls button:hover:not(:disabled) { border-color: #d99ab8; color: #6d5366; background: #fceaf2; box-shadow: 0 3px 9px #6d536614; }
+.controls button:active:not(:disabled) { border-color: #d99ab8; background: #f7dce7; box-shadow: inset 0 1px 3px #6d53661c; }
+.controls button:focus-visible { outline: 2px solid #bd829f; outline-offset: 2px; }
+.controls button:disabled { border-color: #ead9e1; color: #a38e9d; background: #f7edf2; box-shadow: none; cursor: not-allowed; }
+.controls label { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; color: #705b6d; white-space: nowrap; }
+.controls input[type="range"] { appearance: none; width: 110px; height: 18px; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; vertical-align: middle; cursor: pointer; }
+.controls input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: #ebcad9; }
+.controls input[type="range"]::-moz-range-track { height: 4px; border-radius: 4px; background: #ebcad9; }
+.controls input[type="range"]::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -5px; border: 2px solid #fff9fc; border-radius: 50%; background: #bd829f; box-shadow: 0 0 0 1px #bd829f; }
+.controls input[type="range"]::-moz-range-thumb { width: 10px; height: 10px; border: 2px solid #fff9fc; border-radius: 50%; background: #bd829f; box-shadow: 0 0 0 1px #bd829f; }
+.controls input[type="range"]:focus-visible { outline: 2px solid #bd829f; outline-offset: 4px; }
+.controls output { min-width: 30px; color: #785878; font-size: 13px; font-weight: 700; }
 .controls input[type="text"] { min-width: 220px; }
 
 .comparison-app .status { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -20,7 +31,7 @@
 .array-error { min-height: 18px; margin: 5px 0 0; color: #ffe2ed; font-size: 12px; }
 .comparison-app .controls { justify-content: center; }
 .comparison-app .controls label { margin-left: auto; }
-.comparison-app .controls input[type="range"] { width: 110px; }
+.comparison-app .controls input[type="range"] { width: 90px; }
 .comparison-app .controls input[type="text"] { min-width: 190px; }
 
 @media (max-width: 700px) {
@@ -34,5 +45,5 @@
   .comparison-app .controls input[type="text"] { flex: 1; min-width: 150px; }
   .comparison-app .controls { justify-content: flex-start; }
   .comparison-app .controls label { margin-left: 0; }
-  .comparison-app .controls input[type="range"] { width: 90px; }
+  .controls input[type="range"] { width: 90px; }
 }

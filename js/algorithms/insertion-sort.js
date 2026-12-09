@@ -170,7 +170,7 @@ function animate(now) {
   last = now;
   if (playing && phase !== 'done') {
     elapsed += delta;
-    if (elapsed > 900 / getAnimationSpeed()) advance();
+    if (elapsed >= 760 / getAnimationSpeed()) advance();
   }
   items.forEach((item, index) => {
     if (!item) return;

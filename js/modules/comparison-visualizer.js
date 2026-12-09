@@ -174,7 +174,7 @@ export function startComparisonVisualizer({ algorithm, code, buildFrames }) {
     completionAnimation.cancel();
     disposeBars(scene, bars);
     originalValues = values.slice();
-    bars = createComparisonBars(scene, originalValues);
+    bars = createComparisonBars(scene, originalValues, renderer);
     frames = buildFrames(bars);
     frameIndex = 0;
     updateFrame();

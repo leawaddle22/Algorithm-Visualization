@@ -19,7 +19,7 @@ export function getBarHeight(value, values) {
 
 export function createVisualization(stage, { pixelRatio = 2, shadowType = THREE.PCFShadowMap } = {}) {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x211827);
+  scene.background = new THREE.Color(0xfff9fc);
 
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
   camera.position.set(0, 3.4, 12);
@@ -37,11 +37,12 @@ export function createVisualization(stage, { pixelRatio = 2, shadowType = THREE.
   const lamp = new THREE.DirectionalLight(0xffffff, 3);
   lamp.position.set(-5, 9, 7);
   lamp.castShadow = true;
+  lamp.shadow.intensity = 0.4;
   scene.add(lamp);
 
   const floor = new THREE.Mesh(
     new THREE.BoxGeometry(13, 0.25, 3),
-    new THREE.MeshStandardMaterial({ color: 0x493143, roughness: 0.7 })
+    new THREE.MeshStandardMaterial({ color: 0xd8bdcc, roughness: 0.7 })
   );
   floor.position.y = -0.12;
   floor.receiveShadow = true;
@@ -87,7 +88,7 @@ export function createValueTexture(value, style, renderer) {
   return new THREE.CanvasTexture(canvas);
 }
 
-export function createComparisonBars(scene, values) {
+export function createComparisonBars(scene, values, renderer) {
   const spacing = getBarSpacing(values.length);
   const width = getBarWidth(values.length);
 
@@ -105,7 +106,7 @@ export function createComparisonBars(scene, values) {
 
     const label = new THREE.Mesh(
       new THREE.PlaneGeometry(width * 0.82, Math.min(0.7, height * 0.5)),
-      new THREE.MeshBasicMaterial({ map: createValueTexture(value, 'comparison'), transparent: true })
+      new THREE.MeshBasicMaterial({ map: createValueTexture(value, 'insertion', renderer), transparent: true })
     );
     label.position.z = BAR_DEPTH / 2 + 0.006;
     bar.add(label);
