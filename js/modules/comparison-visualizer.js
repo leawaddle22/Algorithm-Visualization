@@ -99,21 +99,11 @@ export function startComparisonVisualizer({ algorithm, code, buildFrames }) {
       const isScanning = frame.scanningIndex === index;
       const isCurrent = frame.currentIndex === index;
       const isSorted = index < frame.sortedCount || index >= frame.sortedFrom;
-      const color = algorithm === 'bubble' && frame.comparisonIndices
-        ? (index === frame.comparisonIndices[0]
-          ? 0xf3b6ca
-          : index === frame.comparisonIndices[1]
-            ? 0xcbb7e9
-            : BAR_COLORS[bar.userData.id % BAR_COLORS.length])
-        : isMinimum
-          ? 0xf3b6ca
-          : isScanning
-            ? 0xcbb7e9
-            : BAR_COLORS[bar.userData.id % BAR_COLORS.length];
+      const color = BAR_COLORS[bar.userData.id % BAR_COLORS.length];
 
       bar.material.color.setHex(color);
-      bar.material.emissive.setHex(isSorted ? 0x244332 : isActive || isMinimum || isScanning ? 0x38263d : 0x000000);
-      bar.material.emissiveIntensity = isSorted ? 0.38 : isActive || isMinimum || isScanning ? 0.2 : 0;
+      bar.material.emissive.setHex(color);
+      bar.material.emissiveIntensity = isSorted ? 0.12 : isActive || isMinimum || isScanning ? 0.08 : 0;
       bar.userData.outline.visible = isCurrent;
       bar.userData.outline.material.color.setHex(0xf1d09f);
     });

@@ -8,6 +8,9 @@ import { updateInsertionStatistics } from '../modules/statistics.js';
 import { createCompletionAnimation } from '../modules/completion-animation.js';
 import {
   BAR_DEPTH,
+  BAR_LIGHT_LAYER,
+  createBarGeometry,
+  createBarMaterial,
   createVisualization,
   createValueTexture,
   getBarHeight,
@@ -34,12 +37,9 @@ const { scene, camera, renderer } = createVisualization(stage, { pixelRatio: 2.5
 function makeItem(value, index) {
   const height = getBarHeight(value, initial);
   const width = getBarWidth(values.length);
-  const material = new THREE.MeshStandardMaterial({
-    color: BAR_COLORS[index % BAR_COLORS.length],
-    roughness: 0.4,
-    metalness: 0.08
-  });
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, BAR_DEPTH), material);
+  const material = createBarMaterial(BAR_COLORS[index % BAR_COLORS.length]);
+  const mesh = new THREE.Mesh(createBarGeometry(width, height, BAR_DEPTH), material);
+  mesh.layers.enable(BAR_LIGHT_LAYER);
   mesh.castShadow = true;
   mesh.userData = { value, height, tx: 0, ty: 0, tz: 0 };
   const front = new THREE.Mesh(
@@ -177,8 +177,8 @@ function animate(now) {
     item.position.x += (item.userData.tx - item.position.x) * 0.13;
     item.position.y += (item.userData.ty - item.position.y) * 0.13;
     item.position.z += (item.userData.tz - item.position.z) * 0.13;
-    item.material.emissive.setHex(item === key ? 0x552255 : 0x000000);
-    item.material.emissiveIntensity = item === key ? 0.8 : 0;
+    item.material.emissive.setHex(item === key ? 0xb98baa : 0x000000);
+    item.material.emissiveIntensity = item === key ? 0.18 : 0;
   });
   if (completionPending && items.every((item) => item
     && Math.abs(item.position.x - item.userData.tx) < 0.002
