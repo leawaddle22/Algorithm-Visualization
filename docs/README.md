@@ -25,7 +25,7 @@ The homepage is at `/`. The algorithm visualizers are available at:
 
 Create a production build with `npm run build`.
 
-##Homepage Preview
+## Homepage Preview
 
 <img width="1547" height="661" alt="image" src="https://github.com/user-attachments/assets/1ea92b35-1c94-46f1-8118-5f5fb1944772" />
 
